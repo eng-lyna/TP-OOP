@@ -28,14 +28,14 @@ public abstract class  Vehical {
         actualSpeed=position-a;  
     }
 
-   
+   /* 
    public Vehical (String regNb,int maxSpeed,int usualSpeed){
 
       this.regNb=regNb;
       this.maxSpeed=maxSpeed;
       this.usualSpeed=usualSpeed;
       position=0;
-   }
+   }*/
 
 
     
@@ -53,11 +53,11 @@ public abstract class  Vehical {
      }
 
 
-public int getLegalSpeed(){return legalSpeed;}
+public double  getLegalSpeed(){return legalSpeed;}
 
 
 
-public int getMaxSpeed(){return maxSpeed;}
+public double getMaxSpeed(){return maxSpeed;}
   
 
 
