@@ -1,7 +1,7 @@
-public class EmergencyV extends Vehical {
+public class EmergencyV extends Vehicle {
 
-    public EmergencyV  (String regNb,int maxSpeed,int usualSpeed){
-        super(regNb,maxSpeed,usualSpeed);
+    public EmergencyV  (String regNb,double maxSpeed,double usualSpeed){
+        super(regNb,maxSpeed,usualSpeed,true);
     }
      public  void calcLegalSpeed(){
        double a;

@@ -1,3 +1,7 @@
 public interface EnforcementUnit {
-    public void enforce();
+
+
+    
+    public boolean repport(Vehicle v);
+    
 }

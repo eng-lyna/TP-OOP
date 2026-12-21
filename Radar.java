@@ -1,18 +1,16 @@
-<<<<<<< HEAD
-class 
-=======
 
-public class Radar implements EnforcementUnit {
-    
-    
-    public Radar() {
-       
+//Guessis Lyna
+public class Radar  implements EnforcementUnit {
+    private double tolerance;
+      private double position;
+      public Radar(double tolerance,double position){
+this.tolerance=tolerance;
+this.position=position;
+      }
+  
+    public boolean repport(Vehicle v){
+        return (v.getPrevPosition()<=position && v.getPosition()>=position && (v.getLegalSpeed()+tolerance<v.getActualSpeed()*3.6));
+
     }
     
-    @Override
-    public void enforce() {
-        
-    }
 }
-
->>>>>>> 93abe0b7e48cb1617532f6338eb8dab73820ab64

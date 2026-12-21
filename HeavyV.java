@@ -1,8 +1,10 @@
-public class HeavyV extends Vehical  {
+public class HeavyV extends Vehicle  {
 
-
+     public HeavyV (String regNb,int maxSpeed,int usualSpeed,boolean runRed){
+        super(regNb, maxSpeed, usualSpeed,runRed);
+     }
      public  void calcLegalSpeed(){
-       int a;
+       double a;
        a=(80*getcurrentRoad().getLimitSpeed())/100;
        setLegalSpeed(a);
      }

@@ -2,8 +2,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+
 //guessis Lyna
-public abstract class  Vehical {
+
+
+public abstract class  Vehicle {
+
 
 
 
@@ -36,7 +40,7 @@ public abstract class  Vehical {
    public double getPrevPosition(){return prevPosition;}
    public double getPosition(){return position;}
    
-   public Vehical (String regNb,double maxSpeed,double usualSpeed,boolean runRed){
+   public Vehicle (String regNb,double maxSpeed,double usualSpeed,boolean runRed){
 
       this.regNb=regNb;
       this.maxSpeed=maxSpeed;

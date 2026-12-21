@@ -1,10 +1,15 @@
 public class EnforcementOfficer extends Police implements EnforcementUnit{
-    private String officerName;
-    public EnforcementOfficer(String name,String code,String officerName){
-        super(name,code);
-        this.officerName=officerName;
+private double position;
+    public EnforcementOfficer(String nb, String name,double position){
+        super(nb,name);
+        this.position=position;
     }
-    public String getOfficerName(){return officerName;}
-    @Override
-   public void enforce(){};
+    
+   
+    public boolean repport(Vehicle v){
+         return (v.getPrevPosition()<=position && v.getPosition()>=position && (v.getLegalSpeed()<v.getActualSpeed()*3.6));
+
+       
+        
+    }
 }
