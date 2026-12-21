@@ -1,4 +1,4 @@
-public class PrivateV extends Vehical {
+public class PrivateV extends Vehicle {
      public  void calcLegalSpeed(){
        
        int a=getcurrentRoad().getLimitSpeed();

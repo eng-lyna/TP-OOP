@@ -1,4 +1,4 @@
-public class HeavyV extends Vehical  {
+public class HeavyV extends Vehicle  {
 
 
      public  void calcLegalSpeed(){

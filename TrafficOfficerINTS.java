@@ -1,10 +1,10 @@
 // sana berberi
 public class TrafficOfficerINTS  extends Intersection {
-    private String officerName;
-    public TrafficOfficerINTS(String name,String code,String officerName){
+    private TrafficOfficer officer;
+    public TrafficOfficerINTS(String name,String code,TrafficOfficer officerName){
         super(name,code);
-        this.officerName=officerName;
+        officer=officerName;
     }
-    public String getOfficerName(){return officerName;}
+    
     
 }

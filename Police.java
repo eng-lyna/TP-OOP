@@ -1,8 +1,8 @@
 public abstract class Police {
     private String name;
-    private String code;
-    public Police(String name,String code){
+    private String badge;
+    public Police(String name,String badge){
         this.name=name;
-        this.code=code;
+        this.badge=badge;
     }
 }
