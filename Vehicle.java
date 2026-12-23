@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-
+// enter data by input console
 
 //guessis Lyna
 
@@ -15,15 +15,15 @@ public abstract class  Vehicle {
 
    private String regNb;
    private double maxSpeed;  
-   private boolean validItenerary=false;//true when the itenerary is correct (coherent)
+   //private boolean validItenerary=false;//true when the itenerary is correct (coherent)
    private List <Road> itinerary=new ArrayList();
    private int indexItinerary=0;
    private double legalSpeed;
-   private Road currentRoad;
+   private Road currentRoad=null;
    private double actualSpeed;  //distance traversed in a second
    private double usualSpeed;
    private boolean runRed;//true if it runs the red light
-    private boolean allowedRoad;
+    //private boolean allowedRoad;
     //private OffenceType committed;
     private double position;
     private double prevPosition=0;
@@ -31,7 +31,7 @@ public abstract class  Vehicle {
 
     public  boolean getRunsRedLight(){return runRed;}
     
-    public void calcActualSpeed(){
+    public void oneMove(){
        double distance=(usualSpeed*1000)/3600; //distance traversed in a second
          prevPosition =position;
         position=Math.min(distance+position,currentRoad.getlength()); //new position at the end of that second
@@ -67,12 +67,8 @@ public abstract class  Vehicle {
     }
   
 public double getActualSpeed(){return actualSpeed;}
-  public void isAllowed(Motorway r){
-        if(legalSpeed<r.getMinSpeed() || maxSpeed<r.getMinSpeed() )
-             allowedRoad=false;
-        else   allowedRoad=true;
-     }
 
+  
 
 public double getLegalSpeed(){return legalSpeed;}
 
@@ -87,10 +83,17 @@ public double getMaxSpeed(){return maxSpeed;}
     legalSpeed=a;
    }
 
-   public void setAllowedRoad(boolean a){
-    allowedRoad=a;
-   }
+  
 
-
+ public boolean isAllowed(Road r){
+   if(r instanceof Motorway)
+       return (legalSpeed<((Motorway) r).getMinSpeed() || maxSpeed<((Motorway) r).getMinSpeed() );
+            
+   return true;
+     }
    public abstract void calcLegalSpeed();
+
+   public boolean endItenirary(){
+      return (currentRoad==itinerary.getLast() && position==itinerary.getLast().getlength());
+   }
 }

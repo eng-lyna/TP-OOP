@@ -10,8 +10,8 @@ public class HeavyV extends Vehicle  {
      }
 
   
-    public void isAllowed(Urban r){
-       setAllowedRoad(r.getClosedToHeavy()); 
+    public boolean isAllowed(Road r){
+       return !(r instanceof Urban)&& super.isAllowed(r); //if the road is urban , then directly return not allowed , if it is a motorway it checks if it is allowed
     }
      
 }

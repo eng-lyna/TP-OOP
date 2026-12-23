@@ -1,5 +1,9 @@
 
 //Guessis Lyna
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class RedLightCamera  implements EnforcementUnit{
      
 
@@ -8,8 +12,11 @@ public class RedLightCamera  implements EnforcementUnit{
 
 
   
-    public boolean repport(Vehicle v)
+    public List<OffenceType> repport(Vehicle v)
 {
-    return (light.getColor() !=LightColor.GREEN && v.getRunsRedLight());
+     List<OffenceType> detect=new ArrayList<>();
+    if (light.getColor() !=LightColor.GREEN && v.getRunsRedLight())
+          detect.add(OffenceType.SPEEDING);
+            return detect;
 }
 }

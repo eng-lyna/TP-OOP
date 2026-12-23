@@ -8,7 +8,7 @@ public class EmergencyV extends Vehicle {
        a=(130*getcurrentRoad().getLimitSpeed())/100;
        setLegalSpeed(a);
      }
-      public void isAllowed(Road r){
-        setAllowedRoad(true);
-      }
+     public boolean isAllowed(Road r){
+      return true;
+     }
 }

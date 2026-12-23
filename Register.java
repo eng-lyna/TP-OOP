@@ -26,6 +26,6 @@ public class Register {//registers only those offences caught by the enforcement
 }
    public void displayRepport(){
     for(Offence o: validOffences())
-        System.out.println(o);
+        System.out.println(o); 
    }
 }
