@@ -15,4 +15,7 @@ public TrafficLight(LightColor color, Set<Road> roads){
     public void setColor(LightColor color){
         this.color=color;
     }
+    public boolean containsRoad(Road r){
+        return roads.contains(r);
+    }
 }

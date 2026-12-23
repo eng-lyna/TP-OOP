@@ -8,12 +8,36 @@ public class TrafficLightINTS extends Intersection {
         this.time=time;
         this.TL1=TL1;
         this.TL2=TL2;
+        this.TL1.setColor(LightColor.GREEN);
+        this.TL2.setColor(LightColor.RED);
     }
     public int getTime(){return time;}
-    public void changeColor(){
+   
 
+    
+    public void changeColor(){
+        if(time==69) time=-1;
+        time++;
+        if(time<30){
+            TL1.setColor(LightColor.GREEN);
+            TL2.setColor(LightColor.RED);
+        }
+        else if(time<35){
+            TL1.setColor(LightColor.ORANGE);
+            TL2.setColor(LightColor.RED);
+        }
+        else if(time<65){
+            TL1.setColor(LightColor.RED);
+            TL2.setColor(LightColor.GREEN);
+        }
+        else if(time<70){
+            TL1.setColor(LightColor.RED);
+            TL2.setColor(LightColor.ORANGE);
+        }   
+
+
+        
     }
-    public void changeColor(TrafficLight TL,LightColor color){
-        TL.setColor(color);
-    }
+    public TrafficLight getTL1(){return TL1;}
+    public TrafficLight getTL2(){return TL2;}
 }

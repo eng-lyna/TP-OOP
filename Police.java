@@ -5,5 +5,7 @@ public abstract class Police  {
         this.badgeNb=badgeNb;
         this.name=name;
     }
+    
+  public String getName(){return name;}
 
 }

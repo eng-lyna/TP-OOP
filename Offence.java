@@ -18,6 +18,15 @@ public class Offence {
     this.measuredSpeed = 0;
 }
     }
+    @Override
+    public String toString(){
+        String base=second+" | "+vehivle.getName()+" | "+road.getName()+" | "+type+" | "+reporter.toString(road);
+        if (type == OffenceType.SPEEDING) {
+        return base + " | " + measuredSpeed + " km/h";
+    }
+        return base;
+    }
+
     public  Vehicle getVehicle(){return vehivle;}
    
 }

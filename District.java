@@ -1,6 +1,7 @@
 import java.util.List;
 import java.util.ArrayList;
-public class District {
+public class District {//change all the traffic lights in the intersections
+    //
      private List<Intersection> intersections;
      private List<Road> roads;
      private boolean iscomplete=false;
@@ -18,6 +19,7 @@ public class District {
         iscomplete=true;    
      }
 
-      
+      public List<Road> getRoads(){return roads;}
+      public List<Intersection> getIntersections(){return intersections;}
 
 }

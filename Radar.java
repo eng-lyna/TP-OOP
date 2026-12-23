@@ -7,10 +7,12 @@ import java.util.List;
 public class Radar  implements EnforcementUnit {
     private double tolerance;
       private double position;
-      public Radar(double tolerance,double position){
-this.tolerance=tolerance;
-this.position=position;
-      }
+      private String name;
+      public Radar(String name, double tolerance, double position) {
+    this.name = name;
+    this.tolerance = tolerance;
+    this.position = position;
+}
   
     public List<OffenceType> repport(Vehicle v){
         List<OffenceType> detect=new ArrayList<>();
@@ -18,6 +20,9 @@ this.position=position;
               detect.add(OffenceType.SPEEDING);
             return detect;
 
+    }
+    public String toString(Road r){
+        return "Radar "+name+" at position "+position+" m";
     }
     
 }

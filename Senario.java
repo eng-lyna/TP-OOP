@@ -1,8 +1,9 @@
 
 import java.util.Iterator;
 import java.util.List;
+import java.util.ArrayList;
 public class Senario {
-    List<Vehicle> vehicles;
+    List<Vehicle> vehicles=new ArrayList<>();
     public void addVehicle(Vehicle v){
         vehicles.add(v);
     }
@@ -15,10 +16,11 @@ public class Senario {
         }
         return ended;
     }
+    public List<Vehicle> getVehicles(){return vehicles;}
 
     public void moveAll(){
         for(Vehicle v:vehicles){
-            if (v.getcurrentRoad() != null && !v.endItenirary()) {//if it is on the road (not waiting) and it did reach the ned of its itenerary
+            if (v.getcurrentRoad() != null && !v.endItenirary()) {//if it is on the road (not waiting) and it didnt reach the ned of its itenerary
             v.oneMove();
         }
         }

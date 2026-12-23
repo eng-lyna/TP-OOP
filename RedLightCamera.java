@@ -15,8 +15,12 @@ public class RedLightCamera  implements EnforcementUnit{
     public List<OffenceType> repport(Vehicle v)
 {
      List<OffenceType> detect=new ArrayList<>();
-    if (light.getColor() !=LightColor.GREEN && v.getRunsRedLight())
-          detect.add(OffenceType.SPEEDING);
+    if (light.getColor() !=LightColor.GREEN && v.getRunsRedLight() &&v.getPosition()==v.getcurrentRoad().getlength())
+          detect.add(OffenceType.RUNNINGREDLIGHT);
             return detect;
+}
+
+public String toString(Road r){
+    return "camera at the end of "+r.getName() ;
 }
 }
