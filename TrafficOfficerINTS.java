@@ -6,7 +6,7 @@ public class TrafficOfficerINTS  extends Intersection {
         this.officer=officer;
     }
     
-     public void manageVehiclePassage(Vehicle v,Road r){
+      public void manageVehiclePassage(Vehicle v,Road r){
       if(v==null){
             return;
      }
@@ -26,6 +26,5 @@ public class TrafficOfficerINTS  extends Intersection {
           return;
       }
      } 
-    
     
 }

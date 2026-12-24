@@ -19,25 +19,15 @@ public class District {
     public Road getRoadByCode(String code){
         return roads.get(code);
     }
-     public void ChangeColorLightINS(){
-         for(Intersection v:intersections)
-            if(v instanceof TrafficLightINTS){
-            ((TrafficLightINTS)v).changeColor();
-            }
-    }
-    public void initializeIncomingRoads() {
-    for (Intersection intersection : intersections) {
-        for (Road road : roads.values()) {
-            if (road.getEndpoint().equals(intersection.getCode())) {
-                intersection.addIncomingRoad(road);
+   
+      
+    public void updateTrafficLights(){//tbadal kamal l alwan ida lazam
+        for(Intersection i:intersections){
+            if(i instanceof TrafficLightINTS){
+                ((TrafficLightINTS)i).changeColor();
             }
         }
     }
-}
-
-   
-      
-    
 
       
 

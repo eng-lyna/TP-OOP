@@ -26,11 +26,11 @@ public abstract class  Vehicle {
    private double actualSpeed;  //distance traversed in a second
    private double usualSpeed;
    private boolean runRed;//true if it runs the red light
-    
+    private int arrivalTime;
     private double position;
     private double prevPosition=0;
     private Map<Road ,Set<OffenceType> > commited=new HashMap();//no duplicates of offencetype in the same road 
-    
+    private int totalCommittedOffences=0;
   public Vehicle (String regNb,double maxSpeed,double usualSpeed,boolean runRed){
 
       this.regNb=regNb;
@@ -39,7 +39,9 @@ public abstract class  Vehicle {
       position=0;
       this.runRed=runRed;
    }
-
+   public int getTotalCommittedOffences(){return totalCommittedOffences;}
+public int getArrivalTime(){return arrivalTime;}
+   public void setArrivalTime(int time){arrivalTime=time;}
 public List<Road> getItinerary(){return itinerary;}
  public  boolean getRunsRedLight(){return runRed;}
     public String getName(){return name;}
@@ -65,7 +67,7 @@ public void isCommited(Road r){
        addOffence(r, OffenceType.RUNNINGREDLIGHT);
     
    }
-   if(isSpeeding() && !(this instanceof EmergencyV))
+   if(isSpeeding() && !(this instanceof EmergencyV)) 
      addOffence(r, OffenceType.SPEEDING);
    if(!isAllowed(r) &&!(this instanceof EmergencyV))
       addOffence(r, OffenceType.PROHIBITEDROAD);
@@ -75,6 +77,7 @@ public void isCommited(Road r){
     public void addOffence(Road r,OffenceType o){
      if(!commited.containsKey(r)) commited.put(r,new HashSet<>());
      commited.get(r).add(o);
+     totalCommittedOffences++;
     }
 
 
@@ -119,4 +122,5 @@ public void isCommited(Road r){
    public boolean endItenirary(){
       return (currentRoad==itinerary.getLast() && position==itinerary.getLast().getlength());
    }
+
 }

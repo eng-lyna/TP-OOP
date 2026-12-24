@@ -12,7 +12,7 @@ public  abstract  class Road {//method abstract returns true if v reached the en
     private Intersection  startpoint ;
     private Intersection  endpoint ;
     private double length;
-    private int DepartIndex = -1; // Index to track the next vehicle to Depart
+    private int DepartIndex = 0; // Index to track the next vehicle to Depart
     private List<EnforcementUnit> enforcementUnits = new ArrayList<>();
     private List<Vehicle> Depart=new ArrayList<>();
     private Queue<Vehicle> EndQueue = new LinkedList<>();
@@ -28,6 +28,10 @@ public  abstract  class Road {//method abstract returns true if v reached the en
         this.Depart= new ArrayList<>();
         this.EndQueue= new LinkedList<>();
 
+    }
+
+    public List<EnforcementUnit> getEnforcementUnits() {
+        return enforcementUnits;
     }
     public  void addVehicle(Vehicle v){
         Depart.add(v);
@@ -90,7 +94,7 @@ public  abstract  class Road {//method abstract returns true if v reached the en
        return this.code.equals(p.code); //equals of Strings
     }
 
-    public Vehicle DepartNextVehicle() {
+    public Vehicle departNextVehicle() {
     if (DepartIndex >= Depart.size()) return null;
     Vehicle v = Depart.get(DepartIndex);
     DepartIndex++;

@@ -4,12 +4,13 @@ import java.util.Set;
 
 public class PriorityINTS extends Intersection {
     
+    private int priorityLevel;
     private Road MainRoad;
-    public PriorityINTS(String code,Road MainRoad){// here the priority between secondry  roads is definded by the order of te roads li darnahoum fi list nta3 incomming roads li rahi fi district 
-        super(code);
+    public PriorityINTS(String name,String code,Road MainRoad){
+        super(name,code);
         this.MainRoad=MainRoad;
     }
-    public void manageVehiclePassage(Vehicle v,Road r){
+  public void manageVehiclePassage(Vehicle v,Road r){
         if(v==null){
             return;
         }
@@ -19,6 +20,5 @@ public class PriorityINTS extends Intersection {
        }
        else{
              r.VhicleLeft( v);
-       }
-    }
+       }}
 }
