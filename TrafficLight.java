@@ -5,6 +5,7 @@ public class TrafficLight {
     
      private  LightColor color;
      private Set<Road> roads;
+   
 public TrafficLight(LightColor color, Set<Road> roads){
         this.color=color;
         this.roads=roads;
@@ -18,4 +19,5 @@ public TrafficLight(LightColor color, Set<Road> roads){
     public boolean containsRoad(Road r){
         return roads.contains(r);
     }
+
 }

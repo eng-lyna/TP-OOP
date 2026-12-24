@@ -4,7 +4,7 @@ import java.util.List;
 public class EnforcementOfficer extends Police implements EnforcementUnit{
 private double position;
 
-    public EnforcementOfficer(String nb, String name,double position){
+    public EnforcementOfficer(int nb, String name,double position){
         super(nb,name);
         this.position=position;
     }

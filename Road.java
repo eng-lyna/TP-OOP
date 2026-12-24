@@ -12,7 +12,7 @@ public  abstract  class Road {//method abstract returns true if v reached the en
     private Intersection  startpoint ;
     private Intersection  endpoint ;
     private double length;
-    private int DepartIndex = 0; // Index to track the next vehicle to Depart
+    private int DepartIndex = -1; // Index to track the next vehicle to Depart
     private List<EnforcementUnit> enforcementUnits = new ArrayList<>();
     private List<Vehicle> Depart=new ArrayList<>();
     private Queue<Vehicle> EndQueue = new LinkedList<>();
@@ -33,6 +33,7 @@ public  abstract  class Road {//method abstract returns true if v reached the en
         Depart.add(v);
     }
     public void removeVehicle(Vehicle v){
+        DepartIndex--;
         Depart.remove(v);
     }
     public List<Vehicle> getVehicles(){
@@ -63,9 +64,9 @@ public  abstract  class Road {//method abstract returns true if v reached the en
     public void VhicleLeft(Vehicle v){// the vehicle left the road and goes to the next road 
         if (getHeadQueue() != v)
         return;
-        removeVehicle(v);
-        v.nextRoad();
         removeVehicleFromQueue();
+        v.nextRoad();
+
         //v.getcurrentRoad().getVehicles().add(v);
     }
     

@@ -43,14 +43,14 @@ public class TrafficLightINTS extends Intersection {
    
     public TrafficLight getTL1(){return TL1;}
     public TrafficLight getTL2(){return TL2;}
-    public void canPass(Vehicle v,Road r){// this method passes te vehicle if it satisfies the conditions
-         if(r.getHeadQueue()!=v){
+    public void manageVehiclePassage(Vehicle v,Road r){// this method passes te vehicle if it satisfies the conditions
+         if(r.getHeadQueue()!=v ||v==null){
             return;
          }
          if(((TL1.containsRoad(r)&&TL1.getColor()==LightColor.RED )||(TL2.containsRoad(r)&&TL2.getColor()==LightColor.RED )) && v.getRunsRedLight()){
-               v.addOffence(r,OffenceType.RUNNINGREDLIGHT);
+               v.addOffence(r,OffenceType.RUNNINGREDLIGHT);//if the vehicle runs the red light  ndiro hana had el commit machi 5ir?
          }
-               r.removeVehicle(v);
+             //  r.removeVehicle(v);
                v.nextRoad();
                r.removeVehicleFromQueue();
                v.getcurrentRoad().getVehicles().add(v);
